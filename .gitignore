@@ -8,3 +8,4 @@ tar_test_work/
 *.tgz
 tests/golden/rust/target/
 tests/golden/go/*.exe
+modules/
