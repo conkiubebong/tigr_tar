@@ -12,7 +12,10 @@
       "sha256": "045864ead0cf3198d80290c30b93e3ac97d91f63d00a8c7370f3d6634c337817",
       "date": "2026-12-15",
       "dependencies": {
-        "tigr_compression": "v0.3.0"
+        "tigr_compression": "v0.3.0",
+        "tigr_deflate": "v0.3.0",
+        "tigr_base64": "v0.2.0",
+        "tigr_bytesutil": "v0.2.1"
       }
     }
   },

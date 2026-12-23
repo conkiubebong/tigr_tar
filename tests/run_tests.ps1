@@ -80,7 +80,9 @@ if ($LASTEXITCODE -ne 0) { $fail++ } else {
 }
 
 # ---- 3. Linux x64 in WSL
-if (-not $NoLinux -and (Get-Command wsl -ErrorAction SilentlyContinue)) {
+# The Linux steps need a WSL distribution; wsl.exe alone (as on CI runners) is not enough.
+if (-not $NoLinux) { if (Get-Command wsl -ErrorAction SilentlyContinue) { wsl -- true *> $null }; if (-not (Get-Command wsl -ErrorAction SilentlyContinue) -or $LASTEXITCODE -ne 0) { Write-Host 'SKIP  linux-x64 steps: no WSL distribution'; $NoLinux = $true } }
+if (-not $NoLinux) {
     Write-Host '== linux-x64 (WSL)'
     $drive = $tmp.Substring(0, 1).ToLower(); $wtmp = "/mnt/$drive" + $tmp.Substring(2).Replace('\', '/')
     & $Daomai build (Join-Path $root 'tests\test_tar.tg') @linuxPaths --target=linux --release -o "$tmp\test_tar_linux"
