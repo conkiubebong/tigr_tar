@@ -110,3 +110,4 @@ if (-not $NoLinux) {
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 if ($fail -gt 0) { Write-Host "FAILED: $fail"; exit 1 }
 Write-Host "ALL PASSED ($count golden comparisons)"
+exit 0
